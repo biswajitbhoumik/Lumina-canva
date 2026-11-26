@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumina</title>
+<style>
+  body { font-family: sans-serif; background: #0f1115; color: #e2e2e9; text-align: center; padding: 48px 20px; }
+  a.btn { display: inline-block; margin-top: 24px; padding: 14px 28px; border-radius: 28px; background: #8b5cf6; color: #fff; text-decoration: none; font-size: 18px; }
+</style>
+</head>
+<body>
+<h2>Lumina पर वापस जा रही हूँ...</h2>
+<p>अगर ऐप अपने-आप न खुले तो नीचे का बटन दबाओ।</p>
+<a id="open" class="btn" href="#">Lumina खोलो</a>
+<script>
+  var src = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  ["code", "state", "error", "error_description"].forEach(function (k) {
+    if (src.has(k)) out.set(k, src.get(k));
+  });
+  var target = "lumina://canva-callback?" + out.toString();
+  document.getElementById("open").setAttribute("href", target);
+  window.location.replace(target);
+</script>
+</body>
+</html>
